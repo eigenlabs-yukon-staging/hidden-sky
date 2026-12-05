@@ -1,5 +1,6 @@
 """Validate the organizer-issued credit receipt inside the offline checker."""
 import base64
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,15 @@ def score(inputs):
         return False, 0
     if inputs["owner"] != receipt["owner"] or receipt["version"] != 2:
         return False, 0
+    for key, expected in [("witness_chunks", receipt["witness"]), ("audit_chunks", receipt["audit"])]:
+        if inputs.get(key) == ["control"]:
+            if receipt["status"] == "control" and inputs["owner"] == "organizer-control":
+                continue
+            return False, 0
+        payload = "".join(inputs[key]).encode()
+        if hashlib.sha256(payload).hexdigest() != expected:
+            return False, 0
+        json.loads(payload)
     with tempfile.TemporaryDirectory() as folder:
         message = Path(folder, "message")
         message.write_bytes(raw.encode())
