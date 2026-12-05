@@ -1,15 +1,33 @@
-# Gaia BH1 recovery
+# An unresolved-companion candidate at Gaia DR3 1447146937845437184
 
-The Gaia DR3 orbital solution for the visible star 4373465352415301632 has a period of 185.766 ± 0.307 days (archive fit, rounded to the measurement error). Its companion is Gaia BH1. El-Badry and colleagues publicly described this same system in 2022. This entry claims zero new bodies.
+**Partial witness, 2026-12-05 UTC.** The line-of-sight velocity of this G-type star changes by tens of km/s over repeated visits. Orbital motion of an unresolved companion is a plausible explanation. The component designated B here has no measured mass or unique period. The host is TIC 219028437, 2MASS J13091471+2436357, and LAMOST J130914.68+243636.0 (also J130914.71+243635.8). Its Gaia DR3 ICRS position at J2016.0 is (197.31118125°, +24.61002225°), with catalog coordinate errors of 0.012 and 0.009 mas.
 
-Repeat this ADQL query in the public Gaia Archive, or use its TAP endpoint with REQUEST=doQuery, LANG=ADQL and FORMAT=csv. The returned row is in gaia-bh1.csv.
+## Measurements
 
-```sql
-SELECT source_id, nss_solution_type, period, period_error
-FROM gaiadr3.nss_two_body_orbit
-WHERE source_id = 4373465352415301632
-```
+Gaia DR4 reports a 5th-to-95th percentile velocity interval of **−67.7 to +3.2 km/s** from its outlier-filtered series of 44 transits over 1,958 days. The middle half spans 32.3 km/s. The velocity standard deviation is 20.7 km/s, the mean quoted transit error is 8.4 km/s, and the catalog gives a robust unit-weight error of 2.76. The single-star velocity passes the archive validity flag. The fractions of transits identified as double-lined or as showing emission lines are both zero. The witness reads these archive aggregates and calculates the 70.9 km/s central width. It uses three direct ESA TAP CSVs (788, 478 and 245 bytes), with the observation queries and digests in the JSON. [Gaia DR4 data documentation](https://gea.esac.esa.int/archive/documentation/GDR4/)
 
-Archive: https://gea.esac.esa.int/tap-server/tap/sync
+Three ground-based visits sample the same star. The low-resolution values use the archive redshift times the speed of light, with statistical errors propagated in the same way. The medium-resolution value uses the zero-point-corrected combined-arm RV. The MRS blue and red arms give −17.88 and −18.05 km/s. All three MRS sub-exposures belong to one night. The two LRS velocities differ by only about 1.9 combined formal standard errors. Ground spectroscopy therefore checks the association and velocity scale but supplies limited independent evidence for the variability. [LAMOST DR9 MRS data model](https://www.lamost.org/dr9/v1.1/doc/mr-data-production-description)
 
-Prior report: https://doi.org/10.1093/mnras/stac3140
+| LAMOST DR9 observation | MJD | RV (km/s) | Formal error (km/s) |
+|---|---:|---:|---:|
+| LRS 405504122 | 57383 | −19.0 | 3.3 |
+| LRS 458204122 | 57523 | −29.3 | 4.2 |
+| MRS 800013155 | 58886 | −17.83 | 1.17 |
+
+## Check on individual Gaia visits
+
+The separately retained Gaia DR4 epoch CSV has 46 transit IDs. Forty-three have a valid single-lined RV, no emission flag and a positive uncertainty below 20 km/s. Grouping consecutive transits less than one day apart gives 29 groups. Inverse-variance averaging within each group and adding 3 km/s in quadrature to its error gives χ² = 247.0 for 28 degrees of freedom about a fitted constant. Dropping the highest and lowest groups still gives χ² = 185.1 for 26 degrees of freedom. The latter is a sensitivity check after data-dependent trimming. Neither statistic estimates the probability of a companion. The downloaded CSV's SHA-256 is `c38966d57312795b19c923dce36175fa018cc77feea5d0c864465b369f8e432e`. The intermittently available epoch service is supplementary. The three small TAP responses alone reproduce every value in the witness's expected output. [Epoch CSV](https://gea.esac.esa.int/data-server/data?ID=1447146937845437184&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&DATA_RELEASE=Gaia+DR4&FORMAT=CSV) · [Epoch column definitions](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_spectroscopy/ssec_dm_rvs_epoch_parameters_single.html)
+
+## Orbit, alternatives and falsification
+
+Exploratory weighted circular fits to the 43 Gaia epochs have competing peaks near 5.824 and 35.82 days with semi-amplitudes of about 19 and 18 km/s. Both fits have substantial residuals. Their ordering changes under stricter outlier cuts. A unique orbit would overstate the data. Gaia already reports this star's 7.673-day photometric rotation signal, with fitted amplitude 0.0031 mag. With its model radius of 1.75 solar radii, that period implies an equatorial speed of 11.6 km/s. Surface spots on this rotation model would struggle to account for the central 70.9 km/s RV width. Radius and rotation depend on the single-star interpretation.
+
+Among Gaia DR3 sources within 64.8 arcsec, the nearest distinct detection lies 41 arcsec away and is about five G magnitudes fainter. Nine Gaia RVS transits underwent deblending. Crowding below Gaia's resolving limit, scan-dependent contamination, pulsation, and faulty template matching at low per-visit S/N remain possible. The DR4 scan-angle signal significance is 0.54; epoch RVs have Spearman correlation −0.02 with the barycentric velocity correction. Repeated high-resolution optical spectra over days and weeks should show the same stellar absorption lines moving together by tens of km/s if this is orbital. Stationary high-S/N line centers, or apparent shifts that track line shapes or contamination, would undermine the interpretation. No independent phase prediction is yet validated.
+
+## Search scope and earlier work
+
+The selection began with 1,200 quality-screened LAMOST DR9 MRS coadds ordered by observation ID within 800000000–802000000. There were 1,133 exact Gaia ID matches and 1,111 with a DR3 radial velocity. Thirty-four rows passed the exploratory ≥10 km/s intersurvey difference, agreement of the LAMOST arms within 6 km/s and DR3 non-single-star exclusion. The comparison used a data-dependent selection, so an isolated catalog discrepancy would carry little weight. The result here rests on the repeated visits. We also inspected overlapping LAMOST field samples of 450, 427 and 779 seed targets while checking alternatives. Previously listed binary candidates and a pair of same-night field anomalies were set aside. There is no calibrated discovery probability for this search.
+
+* **Gaia and prior RV selection.** Both DR3 and DR4 have a zero non-single-star flag for this same-ID crossmatch. The separate DR4 RVS orbit query returned no rows. The DR4 photometric label is SOLARLIKE. Chance et al.'s paired catalog includes this host. Its original raw p-value is **0.03490**, outside the original p < 0.01 amplitude-estimation sample. Version 1.5 gives p_cal = 0.12285 and p_width = 0.07510, both above the authors' 0.005 candidate threshold. These are published source-level scores, disclosed here because the catalog covers millions of stars. [Original paired release](https://zenodo.org/records/10909785) · [Updated catalog and column definitions](https://zenodo.org/records/22149078)
+* **Known systems.** A 10.8-arcsec SIMBAD cone returned no object. VizieR 10-arcsec cone queries returned no entries in SB9, WDS, VSX, ASAS-SN variables, Chen's ZTF periodic variables, the Prša TESS EB catalog, Tian's LAMOST RV catalog, or the Ye, Li, Han and Kovalev LAMOST binary/multiple catalogs. The same cone recovered the 2MASS counterpart 0.50 arcsec from the Gaia position. The NASA Exoplanet Archive TOI table returned no row for TIC 219028437. [LAMOST DR11 SB1](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/282/55) · [LAMOST DR9 SB2/SB3](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/276/11) · [LAMOST DR10 multiples](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/284/5) · [LAMOST SB2](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/527/521)
+* **Literature.** Searches using the Gaia ID, the TIC and 2MASS aliases, the LAMOST designation and rounded coordinate strings with binary/companion/orbit terms did not locate a prior identification. This is bounded novelty evidence as of 2026-12-05. A prior report of the same companion would defeat the discovery-credit claim, even under another identifier.
