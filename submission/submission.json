@@ -1,19 +1,19 @@
 {
-  "version": 1,
-  "title": "Recovery of the published Gaia BH1 system",
-  "claims": [
-    "The public Gaia DR3 fitted orbital period for source 4373465352415301632 is 185.766 \u00b1 0.307 days. The body is the published Gaia BH1 companion. This control claims zero new bodies."
-  ],
-  "experiments": [],
   "checks": [
     {
       "check": "evidence",
       "inputs": {
-        "owner": "organizer-control",
-        "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
-        "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
-        "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+        "owner": "ed25519:3bc08c6e74977e86ff8ddfe82cd4aacb34ea58c387aa3a60c5fd2b35a5bfcbb6",
+        "receipt": "{\"adjudication\":\"Yukon AI must review scientific support and prior matches before any credit.\",\"archive\":[{\"id\":\"Gaia orbital fit\",\"sha256\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\"}],\"audit\":\"585486d27c2685a4e5330baddbed993f7ccf59d42af3cc7e5f01c3234ea4c183\",\"body\":\"Gaia BH1\",\"catalogue\":\"[{\\\"match\\\":true,\\\"source\\\":\\\"Published companion: El-Badry et al.\\\",\\\"url\\\":\\\"https://doi.org/10.1093/mnras/stac3140\\\"}]\",\"claim\":\"Recover the published Gaia BH1 companion as a zero-credit control.\",\"owner\":\"ed25519:3bc08c6e74977e86ff8ddfe82cd4aacb34ea58c387aa3a60c5fd2b35a5bfcbb6\",\"points\":0,\"result\":\"{\\\"period_days\\\":185.766,\\\"source\\\":\\\"4373465352415301632\\\",\\\"uncertainty_days\\\":0.307}\",\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+        "signature": "3dJuAOJOsJMpYCobbQN0te6YLZ0t/aDfV7255XHLIZXyBkQh6lapFyhA+D7d+melBxe8/wyPPvrmmOviJFWgDw==",
+        "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090"
       }
     }
-  ]
+  ],
+  "claims": [
+    "Recover the published Gaia BH1 companion as a zero-credit control."
+  ],
+  "experiments": [],
+  "title": "Recover the published Gaia BH1 companion as a zero-credit control.",
+  "version": 1
 }
