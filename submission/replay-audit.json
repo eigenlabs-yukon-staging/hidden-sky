@@ -1,0 +1,81 @@
+{
+  "catalogues": [
+    {
+      "rows": "main_id,otype,ra,dec\n",
+      "type": "position cross-match within 10.8 arcsec",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+25+main_id%2Cotype%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C197.31118125%2C24.61002225%2C0.003%29%29%3D1"
+    },
+    {
+      "record": {
+        "dec": "24.610022247798238",
+        "ra": "197.31118125381258",
+        "source_id": "1447146937845437184"
+      },
+      "type": "host position",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+source_id%3D1447146937845437184"
+    }
+  ],
+  "observations": [
+    {
+      "bytes": 788,
+      "id": "Gaia DR4 velocity distribution and host",
+      "text": "source_id,rv_nb_stat_transits_robust,rv_pc05_robust,rv_pc95_robust,rv_interquartile_range_robust,rv_std_dev_robust,rv_mean_of_errors_robust,rv_uwe_robust,rv_chisq_pvalue,rv_time_duration,rv_nb_deblended_transits,scan_angle_signal_significance,fraction_emission_lines,fraction_double_lined,rv_assumed_sb2,has_systemic_rv,rv_invalid_reason,rv_median_robust,dr4_nss,phot_variable_best_class,best_rotation_period,mean_fit_amplitude,dr3_nss,ra,dec,ref_epoch,ra_error,dec_error,teff_gspphot,logg_gspphot,radius_gspphot\n1447146937845437184,44,-67.72595,3.2113001,32.34104,20.689299,8.40914,2.7636151,0.0,1958.252,9,0.54363024,0.0,0.0,false,false,0,-36.915684,0,SOLARLIKE,7.673185422832494,0.0030744935,0,197.31118125381258,24.610022247798238,2016.0,0.011820797,0.008726639,5775.94,3.8596,1.7546\n",
+      "truncated": false
+    },
+    {
+      "bytes": 478,
+      "id": "LAMOST DR9 medium-resolution visit",
+      "text": "obsid,lmjm,designation,mjd,ra,dec,coadd,snr,rv_b1,rv_r1,rv_br1,rv_br1_err,rv_br_flag\n800013155,0,J130914.68+243636.0,58886,197.31119,24.61002,1,53.96,-17.88,-18.05,-17.83,1.17,0\n800013155,84797509,J130914.68+243636.0,58886,197.31119,24.61002,0,28.26,-19.45,-20.21,-20.07,1.48,0\n800013155,84797533,J130914.68+243636.0,58886,197.31119,24.61002,0,24.59,-17.39,-14.66,-16.22,1.62,0\n800013155,84797556,J130914.68+243636.0,58886,197.31119,24.61002,0,30.04,-15.46,-14.48,-16.06,1.48,0\n",
+      "truncated": false
+    },
+    {
+      "bytes": 245,
+      "id": "LAMOST DR9 low-resolution visits",
+      "text": "obsid,designation,mjd,ra,dec,subclass,snrg,snrr,z,z_err\n405504122,J130914.71+243635.8,57383,197.311326,24.609967,G2,66.02,112.16,-6.32771E-5,1.1041E-5\n458204122,J130914.71+243635.8,57523,197.311326,24.609967,G0,35.13,52.43,-9.7801E-5,1.39763E-5\n",
+      "truncated": false
+    }
+  ],
+  "observed": {
+    "gaia_baseline_d": 1958,
+    "gaia_iqr_kms": 32.3,
+    "gaia_p90_width_kms": 70.9,
+    "gaia_robust_transits": 44,
+    "gaia_rv_p05_p95_kms": [
+      -67.7,
+      3.2
+    ],
+    "gaia_scatter_mean_error_kms": [
+      20.7,
+      8.4
+    ],
+    "lrs_mjd_rv_err": [
+      [
+        57383,
+        -19.0,
+        3.3
+      ],
+      [
+        57523,
+        -29.3,
+        4.2
+      ]
+    ],
+    "mrs_mjd_rv_err": [
+      58886,
+      -17.83,
+      1.17
+    ],
+    "nss_flags": [
+      0,
+      0
+    ],
+    "rotation_equatorial_kms": 11.6
+  },
+  "prior_reports": [
+    "The host has a reported 7.673 d photometric rotation signal (DR4 SOLARLIKE). Gaia DR3 and DR4 NSS flags are zero and the DR4 RVS orbit table has no row.",
+    "Chance et al. paired includes the host in its all-RV-star table; v1 p=0.03490 exceeds its p<0.01 orbital-amplitude selection. In v1.5 p_cal=0.12285 and p_width=0.07510 exceed both p<0.005 cuts (https://zenodo.org/records/22149078).",
+    "2026-12-05: SIMBAD 10.8 arcsec, VizieR 10 arcsec (Ye DR11 SB1, Li DR9 SB2/SB3, Han DR10 multiples, Tian DR4 RV variables, Kovalev SB2s, SB9, VSX, WDS, ASAS-SN, ZTF periodic variables, TESS EB catalogue), exact Gaia and TIC/2MASS/LAMOST designations. No prior identification of this companion surfaced in the bounded searches."
+  ],
+  "profile": "hidden-sky-wasi-1",
+  "witness": "88991faac1ac08fec74ac53f43a2276ef808a0b37674359573f9bfd95d550160"
+}

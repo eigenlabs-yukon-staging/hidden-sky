@@ -1,0 +1,78 @@
+{
+  "witness": {
+    "target": "Gaia DR3 / DR4 1447146937845437184, putative unresolved component B (TIC 219028437; 2MASS J13091471+2436357)",
+    "claim": "Gaia DR3 1447146937845437184 is a candidate host of an unresolved companion. Its single-lined DR4 radial velocities vary across 1,958 days, with independent LAMOST spectra sampling the same star. The orbit and companion type are unresolved.",
+    "locator": {
+      "kind": "companion",
+      "gaia_dr3": "1447146937845437184",
+      "ra_deg": 197.31118125381258,
+      "dec_deg": 24.610022247798238,
+      "frame": "ICRS",
+      "epoch": "J2016.0",
+      "ra_error_mas": 0.01182,
+      "dec_error_mas": 0.00873
+    },
+    "pieces": [
+      {
+        "id": "Gaia DR4 velocity distribution and host",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+r.source_id%2Cr.rv_nb_stat_transits_robust%2Cr.rv_pc05_robust%2Cr.rv_pc95_robust%2Cr.rv_interquartile_range_robust%2Cr.rv_std_dev_robust%2Cr.rv_mean_of_errors_robust%2Cr.rv_uwe_robust%2Cr.rv_chisq_pvalue%2Cr.rv_time_duration%2Cr.rv_nb_deblended_transits%2Cr.scan_angle_signal_significance%2Cr.fraction_emission_lines%2Cr.fraction_double_lined%2Cr.rv_assumed_sb2%2Cr.has_systemic_rv%2Cr.rv_invalid_reason%2Cr.rv_median_robust%2Cf.non_single_star+AS+dr4_nss%2Cf.phot_variable_best_class%2Crot.best_rotation_period%2Crot.mean_fit_amplitude%2Ch.non_single_star+AS+dr3_nss%2Ch.ra%2Ch.dec%2Ch.ref_epoch%2Ch.ra_error%2Ch.dec_error%2Ch.teff_gspphot%2Ch.logg_gspphot%2Ca.radius_gspphot+FROM+gaiadr4.all_source_rvs+AS+r+JOIN+gaiadr4.all_source_flags+AS+f+ON+f.source_id%3Dr.source_id+JOIN+gaiadr4.vari_rotation_modulation+AS+rot+ON+rot.source_id%3Dr.source_id+JOIN+gaiadr4.dr3_neighbourhood+AS+n+ON+n.source_id%3Dr.source_id+JOIN+gaiadr3.gaia_source+AS+h+ON+h.source_id%3Dn.dr3_source_id+JOIN+gaiadr3.astrophysical_parameters+AS+a+ON+a.source_id%3Dh.source_id+WHERE+r.source_id%3D1447146937845437184+AND+n.dr3_source_id%3D1447146937845437184+AND+n.probable_match%3D%27true%27",
+        "sha256": "89d0c3a6a17a1a95ea02030b0276ce93e42d8d84b18be8005dcca19b0104f30d"
+      },
+      {
+        "id": "LAMOST DR9 medium-resolution visit",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+obsid%2Clmjm%2Cdesignation%2Cmjd%2Cra%2Cdec%2Ccoadd%2Csnr%2Crv_b1%2Crv_r1%2Crv_br1%2Crv_br1_err%2Crv_br_flag+from+external.lamost_dr9_mrs+where+obsid%3D800013155+and+band%3D%27R%27+order+by+lmjm",
+        "sha256": "1c6a92ac2dd2c23996737a2cca336fab32e1ae44d61316f7a2ebb72da90d4130"
+      },
+      {
+        "id": "LAMOST DR9 low-resolution visits",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+obsid%2Cdesignation%2Cmjd%2Cra%2Cdec%2Csubclass%2Csnrg%2Csnrr%2Cz%2Cz_err+from+external.lamost_dr9_lrs+where+obsid+in+%28405504122%2C458204122%29+order+by+obsid",
+        "sha256": "d9881964a320452a79832961d299a1b07b43c1f6abd0c32b101006004758593d"
+      }
+    ],
+    "analysis": "import base64, csv, io, json, math, sys\n\npayload = json.load(sys.stdin)\ndef rows(label):\n    data = base64.b64decode(payload[label]).decode()\n    return list(csv.DictReader(io.StringIO(data)))\n\ngaia, = rows('Gaia DR4 velocity distribution and host')\nmedium = rows('LAMOST DR9 medium-resolution visit')\nlow = rows('LAMOST DR9 low-resolution visits')\nnight, = [r for r in medium if r['coadd'] == '1' and r['rv_br_flag'] == '0']\nassert gaia['rv_invalid_reason'] == '0'\nspread = float(gaia['rv_pc95_robust']) - float(gaia['rv_pc05_robust'])\nrotation = 2*math.pi*695700*float(gaia['radius_gspphot']) / (86400*float(gaia['best_rotation_period']))\n# z is the low-resolution pipeline's redshift; the nonrelativistic approximation\n# differs by far less than the published velocity errors for these observations.\nlow_rvs = [[int(r['mjd']),round(299792.458*float(r['z']),1),\n            round(299792.458*float(r['z_err']),1)] for r in low if float(r['snrg']) > 20]\nresult = dict(gaia_robust_transits=int(gaia['rv_nb_stat_transits_robust']),\n              gaia_baseline_d=round(float(gaia['rv_time_duration'])),\n              gaia_rv_p05_p95_kms=[round(float(gaia[k]),1) for k in ('rv_pc05_robust','rv_pc95_robust')],\n              gaia_p90_width_kms=round(spread,1),\n              gaia_iqr_kms=round(float(gaia['rv_interquartile_range_robust']),1),\n              gaia_scatter_mean_error_kms=[round(float(gaia[k]),1) for k in ('rv_std_dev_robust','rv_mean_of_errors_robust')],\n              mrs_mjd_rv_err=[int(night['mjd']),round(float(night['rv_br1']),2),round(float(night['rv_br1_err']),2)],\n              lrs_mjd_rv_err=low_rvs, rotation_equatorial_kms=round(rotation,1),\n              nss_flags=[int(gaia['dr3_nss']),int(gaia['dr4_nss'])])\nprint(json.dumps(result))\n",
+    "expected": {
+      "gaia_robust_transits": 44,
+      "gaia_baseline_d": 1958,
+      "gaia_rv_p05_p95_kms": [
+        -67.7,
+        3.2
+      ],
+      "gaia_p90_width_kms": 70.9,
+      "gaia_iqr_kms": 32.3,
+      "gaia_scatter_mean_error_kms": [
+        20.7,
+        8.4
+      ],
+      "mrs_mjd_rv_err": [
+        58886,
+        -17.83,
+        1.17
+      ],
+      "lrs_mjd_rv_err": [
+        [
+          57383,
+          -19.0,
+          3.3
+        ],
+        [
+          57523,
+          -29.3,
+          4.2
+        ]
+      ],
+      "rotation_equatorial_kms": 11.6,
+      "nss_flags": [
+        0,
+        0
+      ]
+    },
+    "inference": "The central 90% of the clipped Gaia DR4 transit velocities spans 70.9 km/s, IQR 32.3 km/s, across 44 transits. This is much larger than typical errors or the projected rotational scale implied by the photometric period and radius. The full epoch file independently reduced in proof.md still rejects constant velocity after grouping nearby visits and discarding both extreme groups. LAMOST provides three external epochs, but does not establish periodic motion on its own. A repeatable Doppler displacement of the stellar spectrum is predicted. Different period fits and a possible blend or template failure keep the companion provisional.",
+    "prior_reports": [
+      "The host has a reported 7.673 d photometric rotation signal (DR4 SOLARLIKE). Gaia DR3 and DR4 NSS flags are zero and the DR4 RVS orbit table has no row.",
+      "Chance et al. paired includes the host in its all-RV-star table; v1 p=0.03490 exceeds its p<0.01 orbital-amplitude selection. In v1.5 p_cal=0.12285 and p_width=0.07510 exceed both p<0.005 cuts (https://zenodo.org/records/22149078).",
+      "2026-12-05: SIMBAD 10.8 arcsec, VizieR 10 arcsec (Ye DR11 SB1, Li DR9 SB2/SB3, Han DR10 multiples, Tian DR4 RV variables, Kovalev SB2s, SB9, VSX, WDS, ASAS-SN, ZTF periodic variables, TESS EB catalogue), exact Gaia and TIC/2MASS/LAMOST designations. No prior identification of this companion surfaced in the bounded searches."
+    ]
+  },
+  "public_key": "KcQ4evOZhGxJnqziaTEKihDxk+O6HH3KFNgkUHn4SOU=",
+  "signature": "AXZLmw6PAo3Luyby3b/FbPLzxT9S1igSk41MpAY1lgNBZz4dCJ/q4fDsL0vQigD2HqShW/6JKigfkWjZxiBYDg=="
+}
