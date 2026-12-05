@@ -1,0 +1,25 @@
+{
+  "initial_results": [
+    {
+      "passed": true,
+      "credit": 0
+    }
+  ],
+  "initial_decision": {
+    "kind": "judgment",
+    "requests": [],
+    "judgment": {
+      "valid": true,
+      "scores": null,
+      "reason": "The submitted archive row agrees with the control period and the cited prior identification. The published control yields zero.",
+      "evidence_refs": [
+        "source:proof.md",
+        "source:gaia-bh1.csv",
+        "run:initial:0"
+      ],
+      "review_standard": "hidden-sky-review-v2"
+    }
+  },
+  "followup_results": [],
+  "final_decision": null
+}

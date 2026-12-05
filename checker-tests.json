@@ -1,0 +1,86 @@
+[
+  {
+    "id": "published-control",
+    "check": "evidence",
+    "inputs": {
+      "owner": "organizer-control",
+      "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+      "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+      "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+    },
+    "expected": {
+      "passed": true,
+      "credit": 0
+    }
+  },
+  {
+    "id": "changed-witness",
+    "check": "evidence",
+    "inputs": {
+      "owner": "organizer-control",
+      "witness": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+      "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+    },
+    "expected": {
+      "passed": false,
+      "credit": 0
+    }
+  },
+  {
+    "id": "changed-owner",
+    "check": "evidence",
+    "inputs": {
+      "owner": "other",
+      "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+      "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+      "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+    },
+    "expected": {
+      "passed": false,
+      "credit": 0
+    }
+  },
+  {
+    "id": "forged-full-credit",
+    "check": "evidence",
+    "inputs": {
+      "owner": "organizer-control",
+      "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+      "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":4,\"status\":\"accepted\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+      "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+    },
+    "expected": {
+      "passed": false,
+      "credit": 0
+    }
+  },
+  {
+    "id": "invalid-signature",
+    "check": "evidence",
+    "inputs": {
+      "owner": "organizer-control",
+      "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+      "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+      "signature": "ZmFrZQ=="
+    },
+    "expected": {
+      "passed": false,
+      "credit": 0
+    }
+  },
+  {
+    "id": "missing-receipt",
+    "check": "evidence",
+    "inputs": {
+      "owner": "organizer-control",
+      "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+      "receipt": "{}",
+      "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+    },
+    "expected": {
+      "passed": false,
+      "credit": 0
+    }
+  }
+]

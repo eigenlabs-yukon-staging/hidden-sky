@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "hidden-sky",
+  "rules_path": "rules.md",
+  "review_standard": "hidden-sky-review-v2",
+  "objectives": [
+    {
+      "name": "credit",
+      "direction": "+",
+      "unit": "credit",
+      "semantics": "Four credits per distinct accepted body, one provisional credit per candidate, replaced on upgrade. The scoring ledger holds one entry per physical body.",
+      "score_source": {
+        "check": "evidence",
+        "field": "credit"
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "4",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "distinct-credit-v2"
+    },
+    "validity": {
+      "version": "replayed-witness-v2"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "distinct-credit-v2"
+        },
+        "instructions": "Use the protected evidence check only: a signed accepted receipt earns four, a candidate earns one provisional credit, the control earns zero. A failed check receives no score. The organizer ledger replaces provisional credit upon upgrade."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "replayed-witness-v2"
+        },
+        "instructions": "Read rules.md, witness.json, proof.md, the signed receipt and the protected check output. A non-control claim needs the same witness, authenticated owner and physical body as its receipt. Reject contradictory content or a known claimed body. Candidate is a valid provisional entry, never an accepted discovery. Do not estimate confidence yourself, award credit to a copied receipt, or upgrade a classification beyond the signed evidence. The organizer ledger owns attribution and unique credit. A zero-credit control must reproduce Gaia BH1 and identify the prior public report."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 32768,
+    "timeout_seconds": 1200,
+    "background": true,
+    "max_attempts": 1
+  },
+  "limits": {
+    "max_followups": 1,
+    "max_files": 128,
+    "max_file_bytes": 262144,
+    "max_submission_bytes": 1048576,
+    "max_initial_runs": 2,
+    "run_seconds": 20,
+    "initial_seconds": 40,
+    "followup_seconds": 20,
+    "total_seconds": 60,
+    "max_prompt_bytes": 4194304,
+    "total_review_seconds": 2400
+  },
+  "checkers": [
+    {
+      "id": "evidence",
+      "description": "Verify the organizer signature, bound witness digest and owner; read the status and objective from the signed receipt.",
+      "source": "checkers/evidence.py",
+      "files": [
+        "checkers/evidence.py",
+        "checkers/issuer.pem"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "witness": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "owner",
+          "witness",
+          "receipt",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "credit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "passed",
+          "credit"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}

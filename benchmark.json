@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "name": "hidden-sky",
+  "tracks": [
+    {
+      "name": "main",
+      "description": "Find a previously unreported celestial body in public telescope data. Submit one candidate and enough evidence for another observer to recover it.",
+      "category": "other",
+      "mode": "pareto",
+      "promotionMode": "automatic",
+      "direction": "+",
+      "objectives": [
+        {
+          "name": "credit",
+          "direction": "+"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {
+          "version": "distinct-credit-v2"
+        },
+        "validity": {
+          "version": "replayed-witness-v2"
+        }
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": false
+      },
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 1048576,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2,
+        "artifactArchive": {
+          "prefixes": [
+            "llmv-",
+            "verifier-"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "Recovery of the published Gaia BH1 system",
+  "claims": [
+    "The public Gaia DR3 fitted orbital period for source 4373465352415301632 is 185.766 ± 0.307 days. The body is the published Gaia BH1 companion. This control claims zero new bodies."
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "evidence",
+      "inputs": {
+        "owner": "organizer-control",
+        "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
+        "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
+        "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+      }
+    }
+  ]
+}
