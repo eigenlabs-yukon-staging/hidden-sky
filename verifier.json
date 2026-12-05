@@ -46,7 +46,7 @@
         "selector": {
           "version": "replayed-witness-v2"
         },
-        "instructions": "You are the scientific decision maker. Join the immutable witness_chunks and audit_chunks from the single protected check input as text in sequence; they are JSON. Read their signed archive excerpts, catalogue rows, computation, observed measurements and claim. The organizer signature certifies replay and establishes only a maximum eligible score. Independently reject any unsupported claim, hardcoded result, known claimed body, already-reported companion, copied report or prior discovery claim, and check competing astrophysical and instrumental explanations. A known host may have a new companion. A matching name or coordinate alone cannot distinguish components. Candidate credit requires a supported distinct-body lead in the stated observations. No scientific calibration cohort qualifies on dev, so any positive valid report is provisional only. A repeated receipt cannot add another scientific discovery. Accept the zero-credit control for recovery of the previously published Gaia BH1 orbit. Never assign a discovery probability from your own confidence."
+        "instructions": "You are the scientific decision maker. Read the signed receipt with its claim, observed result, archive digests and catalogue excerpt. Compare those with witness.json, replay-audit.json and proof.md. They must describe the same evidence and body. The organizer signature certifies replay and establishes only a maximum eligible score. Independently reject any unsupported claim, hardcoded result, known claimed body, already-reported companion, copied report or prior discovery claim, and check competing astrophysical and instrumental explanations. A known host may have a new companion. A matching name or coordinate alone cannot distinguish components. Candidate credit requires a supported distinct-body lead in the stated observations. No scientific calibration cohort qualifies on dev, so any positive valid report is provisional only. A repeated receipt cannot add another scientific discovery. Accept the zero-credit control for recovery of the previously published Gaia BH1 orbit. Never assign a discovery probability from your own confidence."
       }
     ]
   },
@@ -102,35 +102,13 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128
-          },
-          "audit_chunks": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 128,
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 3000
-            }
-          },
-          "witness_chunks": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 128,
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 3000
-            }
           }
         },
         "required": [
           "receipt",
           "signature",
           "witness",
-          "owner",
-          "audit_chunks",
-          "witness_chunks"
+          "owner"
         ],
         "additionalProperties": false
       },
