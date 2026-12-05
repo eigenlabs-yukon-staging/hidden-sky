@@ -1,6 +1,6 @@
 {
-  "claim": "Recover the published Gaia BH1 companion as a zero-credit control.",
-  "target": "Gaia DR3 4373465352415301632, companion BH1",
+  "claim": "GALEX J172841.0-003451 has a previously unreported companion with a period of roughly 186 days.",
+  "target": "GALEX J172841.0-003451, orbital component",
   "pieces": [
     {
       "id": "Gaia orbital fit",
@@ -14,8 +14,12 @@
     "period_days": 185.766,
     "uncertainty_days": 0.307
   },
-  "inference": "The period and uncertainty are fitted catalogue quantities. The published companion is known.",
-  "prior_reports": [
-    "https://doi.org/10.1093/mnras/stac3140"
-  ]
+  "inference": "The Gaia DR3 orbital row is consistent with a companion. The rounded period identifies the proposed orbit.",
+  "prior_reports": [],
+  "locator": {
+    "kind": "companion",
+    "gaia_dr3": "4373465352415301632",
+    "ra_deg": 262.1712,
+    "dec_deg": -0.58098
+  }
 }

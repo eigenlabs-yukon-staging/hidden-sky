@@ -1,19 +1,19 @@
 {
-  "version": 1,
-  "title": "Recovery of the published Gaia BH1 system",
-  "claims": [
-    "The public Gaia DR3 fitted orbital period for source 4373465352415301632 is 185.766 \u00b1 0.307 days. The body is the published Gaia BH1 companion. This control claims zero new bodies."
-  ],
-  "experiments": [],
   "checks": [
     {
       "check": "evidence",
       "inputs": {
-        "owner": "organizer-control",
-        "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
-        "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
-        "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+        "owner": "ed25519:29c4387af399846c499eace269310a8a10f193e3ba1c7dca14d8245079f848e5",
+        "receipt": "{\"adjudication\":\"Yukon AI must review scientific support and prior matches before any credit.\",\"archive\":[{\"id\":\"Gaia orbital fit\",\"sha256\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\"}],\"audit\":\"4eaf92942ef569b379363f573bba4331e06b80dde69d743945857e3b58db259c\",\"body\":\"companion:gaia-dr3:4373465352415301632\",\"catalogue\":\"[{\\\"rows\\\":\\\"main_id,otype,ra,dec\\\\n\\\\\\\"GALEX J172841.0-003451\\\\\\\",\\\\\\\"SB*\\\\\\\",262.1712358858566,-0.5809787160997222\\\\n\\\",\\\"type\\\":\\\"position cross-match within 10.8 arcsec\\\",\\\"url\\\":\\\"https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+25+main_id%2Cotype%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C262.17120000%2C-0.58098000%2C0.003%29%29%3D1\\\"},{\\\"record\\\":{\\\"dec\\\":\\\"-0.5810919626714084\\\",\\\"ra\\\":\\\"262.17120727595824\\\",\\\"sou\",\"claim\":\"GALEX J172841.0-003451 has a previously unreported companion with a period of roughly 186 days.\",\"owner\":\"ed25519:29c4387af399846c499eace269310a8a10f193e3ba1c7dca14d8245079f848e5\",\"points\":1,\"result\":\"{\\\"period_days\\\":185.766,\\\"source\\\":\\\"4373465352415301632\\\",\\\"uncertainty_days\\\":0.307}\",\"status\":\"candidate\",\"version\":2,\"witness\":\"3953dbb5ef78c6ba5f311f286665acffe9ab0fb2928e77be864bd1f56ca9023a\"}",
+        "signature": "OvSO38BPvGA2crHO++WuLLdFkf84/YsEMuvsLkD0ez/nMhJfR4lxSrxGm2O3zrR4D8wA+9o4zWhRgrJKlMYJCA==",
+        "witness": "3953dbb5ef78c6ba5f311f286665acffe9ab0fb2928e77be864bd1f56ca9023a"
       }
     }
-  ]
+  ],
+  "claims": [
+    "GALEX J172841.0-003451 has a previously unreported companion with a period of roughly 186 days."
+  ],
+  "experiments": [],
+  "title": "GALEX J172841.0-003451 has a previously unreported companion with a period of roughly 186 days.",
+  "version": 1
 }

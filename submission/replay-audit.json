@@ -1,0 +1,38 @@
+{
+  "catalogues": [
+    {
+      "rows": "main_id,otype,ra,dec\n\"GALEX J172841.0-003451\",\"SB*\",262.1712358858566,-0.5809787160997222\n",
+      "type": "position cross-match within 10.8 arcsec",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+25+main_id%2Cotype%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C262.17120000%2C-0.58098000%2C0.003%29%29%3D1"
+    },
+    {
+      "record": {
+        "dec": "-0.5810919626714084",
+        "ra": "262.17120727595824",
+        "source_id": "4373465352415301632"
+      },
+      "type": "host position",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+source_id%3D4373465352415301632"
+    },
+    {
+      "type": "Prior companion, compare submitted orbit to 185.766-day BH1.",
+      "url": "https://doi.org/10.1093/mnras/stac3140"
+    }
+  ],
+  "observations": [
+    {
+      "bytes": 105,
+      "id": "Gaia orbital fit",
+      "text": "source_id,nss_solution_type,period,period_error\n4373465352415301632,Orbital,185.7656578920495,0.30688563\n",
+      "truncated": false
+    }
+  ],
+  "observed": {
+    "period_days": 185.766,
+    "source": "4373465352415301632",
+    "uncertainty_days": 0.307
+  },
+  "prior_reports": [],
+  "profile": "hidden-sky-wasi-1",
+  "witness": "3953dbb5ef78c6ba5f311f286665acffe9ab0fb2928e77be864bd1f56ca9023a"
+}

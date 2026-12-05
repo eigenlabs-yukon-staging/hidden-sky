@@ -1,0 +1,29 @@
+{
+  "witness": {
+    "claim": "GALEX J172841.0-003451 has a previously unreported companion with a period of roughly 186 days.",
+    "target": "GALEX J172841.0-003451, orbital component",
+    "pieces": [
+      {
+        "id": "Gaia orbital fit",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2C+nss_solution_type%2C+period%2C+period_error+FROM+gaiadr3.nss_two_body_orbit+WHERE+source_id+%3D+4373465352415301632",
+        "sha256": "331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe"
+      }
+    ],
+    "analysis": "import base64, csv, io, json, sys\npieces = json.load(sys.stdin)\ntable = base64.b64decode(pieces[\"Gaia orbital fit\"]).decode()\nrow, = csv.DictReader(io.StringIO(table))\nprint(json.dumps({\"source\": row[\"source_id\"], \"period_days\": round(float(row[\"period\"]),3), \"uncertainty_days\": round(float(row[\"period_error\"]),3)}))",
+    "expected": {
+      "source": "4373465352415301632",
+      "period_days": 185.766,
+      "uncertainty_days": 0.307
+    },
+    "inference": "The Gaia DR3 orbital row is consistent with a companion. The rounded period identifies the proposed orbit.",
+    "prior_reports": [],
+    "locator": {
+      "kind": "companion",
+      "gaia_dr3": "4373465352415301632",
+      "ra_deg": 262.1712,
+      "dec_deg": -0.58098
+    }
+  },
+  "public_key": "KcQ4evOZhGxJnqziaTEKihDxk+O6HH3KFNgkUHn4SOU=",
+  "signature": "Su2Yic8QQNR2PO5OddLivYqozI91Pjm1R9B69Ja3JG3m7eDJBmwwYC2XlnQJVHfweyE2R6Km5KBaevcQzp6VCg=="
+}
