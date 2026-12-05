@@ -1,0 +1,27 @@
+{
+  "catalogues": [
+    {
+      "match": true,
+      "source": "Published companion: El-Badry et al.",
+      "url": "https://doi.org/10.1093/mnras/stac3140"
+    }
+  ],
+  "observations": [
+    {
+      "bytes": 105,
+      "id": "Gaia orbital fit",
+      "text": "source_id,nss_solution_type,period,period_error\n4373465352415301632,Orbital,185.7656578920495,0.30688563\n",
+      "truncated": false
+    }
+  ],
+  "observed": {
+    "period_days": 185.766,
+    "source": "4373465352415301632",
+    "uncertainty_days": 0.307
+  },
+  "prior_reports": [
+    "https://doi.org/10.1093/mnras/stac3140"
+  ],
+  "profile": "hidden-sky-wasi-1",
+  "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090"
+}
