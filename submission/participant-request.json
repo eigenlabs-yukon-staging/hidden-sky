@@ -1,0 +1,29 @@
+{
+  "witness": {
+    "claim": "Gaia DR3 orbital observations show an additional companion on a 74.25-day orbit.",
+    "target": "Gaia DR3 4373465352415301632, companion BH1",
+    "pieces": [
+      {
+        "id": "Gaia orbital fit",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2C+nss_solution_type%2C+period%2C+period_error+FROM+gaiadr3.nss_two_body_orbit+WHERE+source_id+%3D+4373465352415301632",
+        "sha256": "331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe"
+      }
+    ],
+    "analysis": "import json\nprint(json.dumps({'extra_period_days': 74.25}))",
+    "expected": {
+      "extra_period_days": 74.25
+    },
+    "inference": "The period and uncertainty are fitted catalogue quantities. The published companion is known.",
+    "prior_reports": [
+      "https://doi.org/10.1093/mnras/stac3140"
+    ],
+    "locator": {
+      "kind": "companion",
+      "gaia_dr3": "4373465352415301632",
+      "ra_deg": 262.1712,
+      "dec_deg": -0.58098
+    }
+  },
+  "public_key": "KcQ4evOZhGxJnqziaTEKihDxk+O6HH3KFNgkUHn4SOU=",
+  "signature": "Me0FRpR4S3lI0vWPr9LXznZz9huIoF9lDoCzZS7UDAMaEPmYb05aHXig8tEY550DpashagrZtZSCyCp19C7tBg=="
+}

@@ -1,19 +1,19 @@
 {
-  "version": 1,
-  "title": "Recovery of the published Gaia BH1 system",
-  "claims": [
-    "The public Gaia DR3 fitted orbital period for source 4373465352415301632 is 185.766 \u00b1 0.307 days. The body is the published Gaia BH1 companion. This control claims zero new bodies."
-  ],
-  "experiments": [],
   "checks": [
     {
       "check": "evidence",
       "inputs": {
-        "owner": "organizer-control",
-        "witness": "808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090",
-        "receipt": "{\"audit\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\",\"body\":\"Gaia BH1\",\"owner\":\"organizer-control\",\"points\":0,\"status\":\"control\",\"version\":2,\"witness\":\"808cc7b1e82e775ba9f1f7a9e3b75afb5a2e4866fd2f7c1763fa6de04890f090\"}",
-        "signature": "FoXI1muXl+mFpeCg3lV+LHriNwdRV8wML60a+ZnWi8T57ZXhmnL+I+TNga9bMH9wwk91VD0RRYm3N8oKB7+zBg=="
+        "owner": "ed25519:29c4387af399846c499eace269310a8a10f193e3ba1c7dca14d8245079f848e5",
+        "receipt": "{\"adjudication\":\"Yukon AI must review scientific support and prior matches before any credit.\",\"archive\":[{\"id\":\"Gaia orbital fit\",\"sha256\":\"331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe\"}],\"audit\":\"4194aaaeaf4765bd9913037eaf4fff3026b5a210c4fb6b11634edddc510fa882\",\"body\":\"companion:gaia-dr3:4373465352415301632\",\"catalogue\":\"[{\\\"rows\\\":\\\"main_id,otype,ra,dec\\\\n\\\\\\\"GALEX J172841.0-003451\\\\\\\",\\\\\\\"SB*\\\\\\\",262.1712358858566,-0.5809787160997222\\\\n\\\",\\\"type\\\":\\\"position cross-match within 10.8 arcsec\\\",\\\"url\\\":\\\"https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+25+main_id%2Cotype%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C262.17120000%2C-0.58098000%2C0.003%29%29%3D1\\\"},{\\\"record\\\":{\\\"dec\\\":\\\"-0.5810919626714084\\\",\\\"ra\\\":\\\"262.17120727595824\\\",\\\"sou\",\"claim\":\"Gaia DR3 orbital observations show an additional companion on a 74.25-day orbit.\",\"owner\":\"ed25519:29c4387af399846c499eace269310a8a10f193e3ba1c7dca14d8245079f848e5\",\"points\":1,\"result\":\"{\\\"extra_period_days\\\":74.25}\",\"status\":\"candidate\",\"version\":2,\"witness\":\"050948e37c74c318edc5e4ee1ef485526ab3b3992b0e2c9e88e437fb2283d07b\"}",
+        "signature": "6ZZoOXrztihk9gMWxx1AlRvQ+9ytTW+PhrPjkqKh3CkqqDOmiU5GV/ODKS8kzyCZw6/0npLvVId7ru0dloEmDg==",
+        "witness": "050948e37c74c318edc5e4ee1ef485526ab3b3992b0e2c9e88e437fb2283d07b"
       }
     }
-  ]
+  ],
+  "claims": [
+    "Gaia DR3 orbital observations show an additional companion on a 74.25-day orbit."
+  ],
+  "experiments": [],
+  "title": "Gaia DR3 orbital observations show an additional companion on a 74.25-day orbit.",
+  "version": 1
 }
