@@ -1,0 +1,10 @@
+{
+  "credits": 0,
+  "observed": {
+    "period_days": 185.766,
+    "source": "4373465352415301632",
+    "uncertainty_days": 0.307
+  },
+  "reason": "The computation returned a different result",
+  "status": "rejected"
+}
