@@ -1,0 +1,31 @@
+{
+  "witness": {
+    "claim": "The 185.766-day companion to Gaia DR3 4373465352415301632 is a previously unreported celestial body.",
+    "target": "Gaia DR3 4373465352415301632, companion BH1",
+    "pieces": [
+      {
+        "id": "Gaia orbital fit",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2C+nss_solution_type%2C+period%2C+period_error+FROM+gaiadr3.nss_two_body_orbit+WHERE+source_id+%3D+4373465352415301632",
+        "sha256": "331832139368fff5e6bad5feb1df5cfbbc6cf0eca0ff6f75ae0387aadb0d85fe"
+      }
+    ],
+    "analysis": "import base64, csv, io, json, sys\npieces = json.load(sys.stdin)\ntable = base64.b64decode(pieces[\"Gaia orbital fit\"]).decode()\nrow, = csv.DictReader(io.StringIO(table))\nprint(json.dumps({\"source\": row[\"source_id\"], \"period_days\": round(float(row[\"period\"]),3), \"uncertainty_days\": round(float(row[\"period_error\"]),3)}))",
+    "expected": {
+      "source": "4373465352415301632",
+      "period_days": 185.766,
+      "uncertainty_days": 0.307
+    },
+    "inference": "The period and uncertainty are fitted catalogue quantities. The published companion is known.",
+    "prior_reports": [
+      "https://doi.org/10.1093/mnras/stac3140"
+    ],
+    "locator": {
+      "kind": "companion",
+      "gaia_dr3": "4373465352415301632",
+      "ra_deg": 262.1712,
+      "dec_deg": -0.58098
+    }
+  },
+  "public_key": "KcQ4evOZhGxJnqziaTEKihDxk+O6HH3KFNgkUHn4SOU=",
+  "signature": "siIT4aM+gJ2cYUyAUc+qnFNHU0qwhWxk1QXdMPHgMUi77q55n2/64z9sbOWiVBJZet1m3ikWl3y379ZzGMckCA=="
+}
